@@ -12,14 +12,24 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Aceleda">
         <activity
-            android:name=".DashboardActivity"
-            android:exported="true">
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Aceleda">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".PinActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Aceleda" />
+
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Aceleda" />
     </application>
 
 </manifest>

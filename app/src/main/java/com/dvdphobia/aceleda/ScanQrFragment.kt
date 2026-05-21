@@ -17,6 +17,8 @@ class ScanQrFragment : Fragment() {
     private val binding get() = _binding!!
     private val handler = Handler(Looper.getMainLooper())
     private var isScanning = false
+    private var scannedAmount: Double? = null
+    private var scannedRecipient: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -42,14 +44,21 @@ class ScanQrFragment : Fragment() {
 
         binding.copyResultButton.setOnClickListener {
             val result = binding.scanResultText.text.toString()
-            if (result.isNotBlank() && result != "Scanning...") {
+            if (result.isNotBlank() && result != "Scanning..." && result != "Tap Scan to simulate QR detection") {
                 Toast.makeText(requireContext(), "Copied to clipboard", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        binding.payButton.setOnClickListener {
+            payScanned()
         }
     }
 
     private fun startScanDemo() {
         isScanning = true
+        scannedAmount = null
+        scannedRecipient = null
+        disablePayButton()
         binding.scanResultText.text = "Scanning..."
         binding.scanResultText.setTextColor(ContextCompat.getColor(requireContext(), android.R.color.white))
         binding.scanLine.translationY = 0f
@@ -67,11 +76,50 @@ class ScanQrFragment : Fragment() {
 
         handler.postDelayed({
             binding.scanLine.visibility = View.INVISIBLE
+            scannedRecipient = "SOK DARA"
+            scannedAmount = 500_000.00
             binding.scanResultText.text = "ACLEDA-TRANSFER-9993847\nPay: SOK DARA\nAmount: KHR 500,000"
             binding.scanResultText.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent_yellow))
             isScanning = false
+            enablePayButton()
             Toast.makeText(requireContext(), "QR code scanned", Toast.LENGTH_SHORT).show()
         }, 2000)
+    }
+
+    private fun enablePayButton() {
+        binding.payButton.alpha = 1.0f
+        binding.payButton.isClickable = true
+        binding.payButton.isFocusable = true
+    }
+
+    private fun disablePayButton() {
+        binding.payButton.alpha = 0.4f
+        binding.payButton.isClickable = false
+        binding.payButton.isFocusable = false
+    }
+
+    private fun payScanned() {
+        val amount = scannedAmount
+        val recipient = scannedRecipient
+        if (amount == null || recipient == null) {
+            Toast.makeText(requireContext(), "No QR scanned yet", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (!AppState.canDeduct(amount)) {
+            Toast.makeText(requireContext(), "Insufficient balance", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val success = AppState.deduct(amount, recipient, TransactionType.SCAN_PAY)
+        if (success) {
+            Toast.makeText(requireContext(), "Paid KHR ${String.format("%,.2f", amount)} to $recipient", Toast.LENGTH_LONG).show()
+            binding.scanResultText.text = "Tap Scan to simulate QR detection"
+            binding.scanResultText.setTextColor(ContextCompat.getColor(requireContext(), android.R.color.white))
+            disablePayButton()
+            scannedAmount = null
+            scannedRecipient = null
+        } else {
+            Toast.makeText(requireContext(), "Payment failed", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onDestroyView() {

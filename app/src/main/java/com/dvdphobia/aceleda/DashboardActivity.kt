@@ -89,6 +89,13 @@ class DashboardActivity : AppCompatActivity() {
             .commit()
     }
 
+    fun openTransfer() {
+        supportFragmentManager.beginTransaction()
+            .replace(binding.fragmentContainer.id, TransferFragment())
+            .addToBackStack(null)
+            .commit()
+    }
+
     fun openDetail(title: String) {
         val fragment = DetailFragment.newInstance(title)
         supportFragmentManager.beginTransaction()
