@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">aceleda</string>
+    <string name="logo">Logo</string>
+    <string name="notifications">Notifications</string>
+    <string name="balance">Balance</string>
+    <string name="payments">Payments</string>
+    <string name="top_up">Top-up</string>
+    <string name="cards">Cards</string>
+    <string name="scan_qr">Scan QR</string>
+    <string name="transfers">Transfers</string>
+    <string name="deposits">Deposits</string>
+    <string name="loans">Loans</string>
+    <string name="quick_cash">Quick Cash</string>
+    <string name="toanchet_pay">Toanchet Pay</string>
+    <string name="public_services">Public Services</string>
+    <string name="csx_trade">CSX Trade</string>
+    <string name="cambodian_market">Cambodian Market</string>
+    <string name="home">Home</string>
+    <string name="favorite">Favorite</string>
+    <string name="live_chat">LiveChat</string>
+    <string name="menu">Menu</string>
+</resources>

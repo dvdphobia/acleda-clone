@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="28dp"
+    android:viewportWidth="160"
+    android:viewportHeight="28">
+
+    <!-- A -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,24 L14,2 L24,24 L20,24 L17,18 L11,18 L8,24 Z M12,14 L16,14 L14,9 Z" />
+
+    <!-- C -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,24 Q28,24 28,13 Q28,2 42,2 L46,2 L46,6 L42,6 Q32,6 32,13 Q32,20 42,20 L46,20 L46,24 Z" />
+
+    <!-- L -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,2 L54,2 L54,20 L66,20 L66,24 L50,24 Z" />
+
+    <!-- E -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,2 L86,2 L86,6 L74,6 L74,11 L84,11 L84,15 L74,15 L74,20 L86,20 L86,24 L70,24 Z" />
+
+    <!-- D -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,2 L100,2 Q114,2 114,13 Q114,24 100,24 L90,24 Z M94,6 L94,20 L100,20 Q110,20 110,13 Q110,6 100,6 Z" />
+
+    <!-- A -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M120,24 L130,2 L140,24 L136,24 L133,18 L127,18 L124,24 Z M128,14 L132,14 L130,9 Z" />
+
+    <!-- Golden bird wing -->
+    <path
+        android:fillColor="#D4A017"
+        android:pathData="M148,24 Q148,24 155,12 Q162,0 175,2 Q188,4 182,12 Q176,20 165,22 Q154,24 150,20 Q146,16 148,24 Z" />
+
+    <!-- White inner wing accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M158,20 Q158,20 164,12 Q170,4 178,6 Q186,8 182,14 Q178,20 170,22 Q162,24 159,22 Q156,20 158,20 Z" />
+</vector>
